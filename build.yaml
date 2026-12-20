@@ -8,3 +8,9 @@ include:
     shield: eyelash_sofle_right nice_view_gem
   - board: nice_nano//zmk
     shield: settings_reset
+  # Diagnostics only: left half with USB logging (no Studio over USB). Not for daily use.
+  - board: nice_nano//zmk
+    shield: eyelash_sofle_left nice_view_gem
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=6000 -DCONFIG_LOG_BUFFER_SIZE=16384
+    artifact-name: eyelash_sofle_left_DEBUG_usb_logging
