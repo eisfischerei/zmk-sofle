@@ -8,8 +8,8 @@ manifest:
       url-base: https://github.com/cormoran
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: mctechnology17
-      url-base: https://github.com/mctechnology17
+    - name: eisfischerei
+      url-base: https://github.com/eisfischerei
 
   projects:
     - name: zmk
@@ -59,10 +59,11 @@ manifest:
     - name: zmk-feature-runtime-tapdance
       import: true
 
-    # ---- Vertical OLED status screens (zmk-v0.4 = ZMK main / Zephyr 4.1 / LVGL 9; pinned) ----
+    # ---- Vertical OLED status screens: fork of mctechnology17/zmk-nice-oled (zmk-v0.4, Zephyr 4.1 / LVGL 9)
+    #      branch eyelash-doge adds the spinning doge peripheral animation; pinned ----
     - name: zmk-nice-oled
-      remote: mctechnology17
-      revision: ad9ee0e5a50e43c7ead4daafaf5a312ca3bb483c
+      remote: eisfischerei
+      revision: c984082a4cf3fbd54daac048ba0da2bfe9da7ceb
 
   self:
     path: config
