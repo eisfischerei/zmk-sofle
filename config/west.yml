@@ -8,6 +8,8 @@ manifest:
       url-base: https://github.com/cormoran
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: m165437
+      url-base: https://github.com/M165437
 
   projects:
     - name: zmk
@@ -56,6 +58,11 @@ manifest:
       import: true
     - name: zmk-feature-runtime-tapdance
       import: true
+
+    # ---- Display: nice-view-gem status screen (pinned; ZMK main / Zephyr 4.1) ----
+    - name: nice-view-gem
+      remote: m165437
+      revision: 0a50fe209d929c916c5664c6affd0f4977c6b012
 
   self:
     path: config
