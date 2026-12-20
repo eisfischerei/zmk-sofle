@@ -45,12 +45,9 @@
         diode-direction = "col2row";
     };
 
-    ext-power {
-        compatible = "zmk,ext-power-generic";
-        label = "EXT_POWER";
-        control-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
-        init-delay-ms = <50>;
-    };
+    /* No ext-power node here: nice_nano//zmk already defines EXT_POWER on P0.13. A second
+     * node made the devicetree names collide, so the device was registered as "ext-power"
+     * and &ext_power / settings (which look up "EXT_POWER") silently did nothing. */
 
     vbatt: vbatt {
         compatible = "zmk,battery-nrf-vddh";
