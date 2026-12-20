@@ -9,9 +9,9 @@ include:
   - board: nice_nano//zmk
     shield: settings_reset
   # Diagnostics only: left half with USB logging (no Studio over USB). Not for daily use.
-  # Logs at WRN level: at DBG level the image ends past 0xAD000, which the nice!nano UF2 bootloader rejects.
+  # Must end below 0xAD000 (nice!nano UF2 bootloader limit): WRN-level logs, Studio off, display driver at DBG.
   - board: nice_nano//zmk
     shield: eyelash_sofle_left nice_view_gem
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=6000 -DCONFIG_LOG_BUFFER_SIZE=8192 -DCONFIG_ZMK_LOG_LEVEL_WRN=y -DCONFIG_LOG_DEFAULT_LEVEL=2
+    cmake-args: -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=6000 -DCONFIG_LOG_BUFFER_SIZE=8192 -DCONFIG_ZMK_LOG_LEVEL_WRN=y -DCONFIG_LOG_DEFAULT_LEVEL=2 -DCONFIG_ZMK_STUDIO=n -DCONFIG_DISPLAY_LOG_LEVEL_DBG=y
     artifact-name: eyelash_sofle_left_DEBUG_usb_logging
