@@ -1,26 +1,12 @@
 ---
+# This unit has the 128x32 OLED, not a nice!view: build with eyelash_oled.
+# (nice_view / nice_view_gem shields remain in the repo for nice!view units.)
 include:
   - board: nice_nano//zmk
-    shield: eyelash_sofle_left nice_view_gem
+    shield: eyelash_sofle_left eyelash_oled
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
   - board: nice_nano//zmk
-    shield: eyelash_sofle_right nice_view_gem
+    shield: eyelash_sofle_right eyelash_oled
   - board: nice_nano//zmk
     shield: settings_reset
-  # Diagnostics only: left half with USB logging (no Studio over USB). Not for daily use.
-  # Must end below 0xAD000 (nice!nano UF2 bootloader limit): WRN-level logs, Studio off, display driver at DBG.
-  - board: nice_nano//zmk
-    shield: eyelash_sofle_left nice_view_gem
-    snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=6000 -DCONFIG_LOG_BUFFER_SIZE=8192 -DCONFIG_ZMK_LOG_LEVEL_WRN=y -DCONFIG_LOG_DEFAULT_LEVEL=2 -DCONFIG_ZMK_STUDIO=n -DCONFIG_DISPLAY_LOG_LEVEL_DBG=y
-    artifact-name: eyelash_sofle_left_DEBUG_usb_logging
-  # A/B test: stock ZMK nice_view status screen instead of nice_view_gem.
-  - board: nice_nano//zmk
-    shield: eyelash_sofle_left nice_view
-    snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
-    artifact-name: eyelash_sofle_left_STOCK_nice_view
-  - board: nice_nano//zmk
-    shield: eyelash_sofle_right nice_view
-    artifact-name: eyelash_sofle_right_STOCK_nice_view

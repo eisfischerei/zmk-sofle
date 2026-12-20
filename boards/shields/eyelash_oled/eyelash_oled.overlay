@@ -1,0 +1,30 @@
+/*
+ * 128x32 SSD1306 OLED on the Pro Micro I2C pins (SDA P0.17, SCL P0.20) at 0x3C.
+ * Values follow the factory "sofle" board (2024) and ZMK's corne.dtsi for Zephyr 4.1;
+ * inversion-on keeps white-on-black, matching the factory look.
+ */
+&pro_micro_i2c {
+    status = "okay";
+
+    oled: ssd1306@3c {
+        compatible = "solomon,ssd1306fb";
+        reg = <0x3c>;
+        width = <128>;
+        height = <32>;
+        segment-offset = <0>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <31>;
+        segment-remap;
+        com-invdir;
+        com-sequential;
+        inversion-on;
+        prechargep = <0x22>;
+    };
+};
+
+/ {
+    chosen {
+        zephyr,display = &oled;
+    };
+};
