@@ -10,6 +10,8 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: eisfischerei
       url-base: https://github.com/eisfischerei
+    - name: mctechnology17
+      url-base: https://github.com/mctechnology17
 
   projects:
     - name: zmk
@@ -64,6 +66,11 @@ manifest:
     - name: zmk-nice-oled
       remote: eisfischerei
       revision: 4d54fd1db5389e7c564511cdcf156ac88a405d18
+
+    # ---- Sends central state (BT profile, modifiers) to the peripheral screen (zmk-v0.4; pinned) ----
+    - name: zmk-peripheral-status-sync
+      remote: mctechnology17
+      revision: f497841e527a2517929ed0afb2aae812b8e0dbca
 
   self:
     path: config
