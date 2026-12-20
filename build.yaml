@@ -1,12 +1,12 @@
 ---
-# This unit has the 128x32 OLED, not a nice!view: build with eyelash_oled.
+# This unit has the 128x32 OLED, not a nice!view: eyelash_oled defines it, nice_oled draws a vertical status screen.
 # (nice_view / nice_view_gem shields remain in the repo for nice!view units.)
 include:
   - board: nice_nano//zmk
-    shield: eyelash_sofle_left eyelash_oled
+    shield: eyelash_sofle_left eyelash_oled nice_oled
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_STUDIO_LOCKING=n
   - board: nice_nano//zmk
-    shield: eyelash_sofle_right eyelash_oled
+    shield: eyelash_sofle_right eyelash_oled nice_oled
   - board: nice_nano//zmk
     shield: settings_reset
