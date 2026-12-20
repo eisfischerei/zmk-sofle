@@ -63,7 +63,7 @@ manifest:
     #      branch eyelash-doge adds the spinning doge peripheral animation; pinned ----
     - name: zmk-nice-oled
       remote: eisfischerei
-      revision: c984082a4cf3fbd54daac048ba0da2bfe9da7ceb
+      revision: 4d54fd1db5389e7c564511cdcf156ac88a405d18
 
   self:
     path: config
